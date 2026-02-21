@@ -11,16 +11,14 @@ import java.util.Map;
 @RequestMapping("/api/external/google-oauth")
 public class GoogleOAuthController {
 
-    // Endpoint que muestra el link de login
+
     @GetMapping("/login-url")
     public Map<String, String> getLoginUrl() {
         Map<String, String> response = new HashMap<>();
         response.put("loginUrl", "http://localhost:8080/oauth2/authorization/google");
-        response.put("message", "Abre esta URL en tu navegador para iniciar sesión con Google");
         return response;
     }
 
-    // Endpoint de éxito después del login
     @GetMapping("/success")
     public Map<String, Object> loginSuccess(@AuthenticationPrincipal OAuth2User principal) {
         if (principal == null) {
@@ -39,7 +37,6 @@ public class GoogleOAuthController {
         return userInfo;
     }
 
-    // Endpoint para obtener info del usuario actual
     @GetMapping("/user-info")
     public Map<String, Object> getUserInfo(@AuthenticationPrincipal OAuth2User principal) {
         if (principal == null) {

@@ -21,13 +21,10 @@ public class FirebaseService {
         this.webClient = webClientBuilder
                 .baseUrl(firebaseUrl)
                 .build();
-
-        System.out.println("=== FIREBASE URL CONFIGURADA: " + firebaseUrl);
     }
 
     @Cacheable(value = "firebaseData", key = "#collection")
     public Mono<String> getAllData(String collection) {
-        System.out.println("=== LLAMANDO A FIREBASE GET (SIN CACHÉ): " + collection);
         return webClient.get()
                 .uri("/" + collection + ".json")
                 .retrieve()
@@ -36,7 +33,6 @@ public class FirebaseService {
 
     @Cacheable(value = "firebaseUsers", key = "#collection + '-' + #id")
     public Mono<String> getData(String collection, String id) {
-        System.out.println("=== LLAMANDO A FIREBASE GET BY ID (SIN CACHÉ): " + collection + "/" + id);
         return webClient.get()
                 .uri("/" + collection + "/" + id + ".json")
                 .retrieve()
@@ -45,7 +41,6 @@ public class FirebaseService {
 
     @CacheEvict(value = "firebaseData", key = "#collection")
     public Mono<String> createData(String collection, Map<String, Object> data) {
-        System.out.println("=== CREANDO EN FIREBASE (INVALIDA CACHÉ): " + collection);
         return webClient.post()
                 .uri("/" + collection + ".json")
                 .bodyValue(data)
@@ -56,7 +51,6 @@ public class FirebaseService {
     // Actualizar un registro existente - INVALIDA CACHÉ
     @CacheEvict(value = {"firebaseData", "firebaseUsers"}, allEntries = true)
     public Mono<String> updateData(String collection, String id, Map<String, Object> data) {
-        System.out.println("=== ACTUALIZANDO EN FIREBASE (INVALIDA CACHÉ): " + collection + "/" + id);
         return webClient.put()
                 .uri("/" + collection + "/" + id + ".json")
                 .bodyValue(data)
@@ -67,7 +61,6 @@ public class FirebaseService {
     // Actualizar parcialmente (PATCH) - INVALIDA CACHÉ
     @CacheEvict(value = {"firebaseData", "firebaseUsers"}, allEntries = true)
     public Mono<String> patchData(String collection, String id, Map<String, Object> data) {
-        System.out.println("=== PARCHEANDO EN FIREBASE (INVALIDA CACHÉ): " + collection + "/" + id);
         return webClient.patch()
                 .uri("/" + collection + "/" + id + ".json")
                 .bodyValue(data)
@@ -78,7 +71,6 @@ public class FirebaseService {
     // Eliminar un registro - INVALIDA CACHÉ
     @CacheEvict(value = {"firebaseData", "firebaseUsers"}, allEntries = true)
     public Mono<String> deleteData(String collection, String id) {
-        System.out.println("=== ELIMINANDO EN FIREBASE (INVALIDA CACHÉ): " + collection + "/" + id);
         return webClient.delete()
                 .uri("/" + collection + "/" + id + ".json")
                 .retrieve()

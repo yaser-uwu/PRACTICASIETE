@@ -56,7 +56,7 @@ public class WebServiceConfig {
         return interceptor;
     }
 
-    // Interceptor para logging del payload
+
     @Bean
     public PayloadLoggingInterceptor payloadLoggingInterceptor() {
         PayloadLoggingInterceptor interceptor = new PayloadLoggingInterceptor();

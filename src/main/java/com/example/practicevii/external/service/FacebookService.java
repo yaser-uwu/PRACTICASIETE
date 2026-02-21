@@ -7,22 +7,17 @@ import reactor.core.publisher.Mono;
 
 @Service
 public class FacebookService {
-
     private final WebClient webClient;
-
     @Value("${facebook.app.id}")
     private String appId;
-
     @Value("${facebook.app.secret}")
     private String appSecret;
-
     public FacebookService(WebClient.Builder webClientBuilder) {
         this.webClient = webClientBuilder
                 .baseUrl("https://graph.facebook.com/v18.0")
                 .build();
     }
 
-    // Obtener info del usuario
     public Mono<String> getUserInfo(String accessToken) {
         return webClient.get()
                 .uri(uriBuilder -> uriBuilder
@@ -34,7 +29,7 @@ public class FacebookService {
                 .bodyToMono(String.class);
     }
 
-    // Obtener posts del usuario
+
     public Mono<String> getUserPosts(String accessToken) {
         return webClient.get()
                 .uri(uriBuilder -> uriBuilder

@@ -11,7 +11,5 @@ import java.util.List;
 public interface IProductoRepository extends JpaRepository<Producto, Long> {
 
     Optional<Producto> findByCodigo(String codigo);
-
     List<Producto> findByCategoria(String categoria);
-
 }

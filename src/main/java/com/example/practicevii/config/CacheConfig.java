@@ -16,11 +16,11 @@ public class CacheConfig {
     @Bean
     public CacheManager cacheManager() {
         CaffeineCacheManager cacheManager = new CaffeineCacheManager(
-                "firebaseUsers",      // Cambio: sin guión
-                "firebaseData",       // Cambio: sin guión
-                "facebookUsers",      // Cambio: sin guión
-                "performanceLight",   // Cambio: sin guión
-                "performanceMedium"   // Cambio: sin guión
+                "firebaseUsers",
+                "firebaseData",
+                "facebookUsers",
+                "performanceLight",
+                "performanceMedium"
         );
 
         cacheManager.setAsyncCacheMode(true);

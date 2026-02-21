@@ -15,17 +15,11 @@ public class ImpuestoEndpoint {
     @PayloadRoot(namespace = NAMESPACE_URI, localPart = "CalcularImpuestoRequest")
     @ResponsePayload
     public CalcularImpuestoResponse calcular(@RequestPayload CalcularImpuestoRequest request) {
-
-        System.out.println("ENTRÓ AL ENDPOINT SOAP");
-
         CalcularImpuestoResponse response = new CalcularImpuestoResponse();
-
         double impuesto = request.getMonto() * (request.getPorcentaje() / 100);
         double total = request.getMonto() + impuesto;
-
         response.setImpuesto(impuesto);
         response.setTotal(total);
-
         return response;
     }
 }

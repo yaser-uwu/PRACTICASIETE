@@ -8,7 +8,6 @@ import java.util.concurrent.TimeUnit;
 @RequestMapping("/api/performance")
 public class PerformanceTestController {
 
-    // Endpoint ligero - respuesta rápida
     @GetMapping("/light")
     public Map<String, Object> lightEndpoint() {
         Map<String, Object> response = new HashMap<>();
@@ -18,10 +17,10 @@ public class PerformanceTestController {
         return response;
     }
 
-    // Endpoint medio - procesamiento moderado
+
     @GetMapping("/medium")
     public Map<String, Object> mediumEndpoint() throws InterruptedException {
-        TimeUnit.MILLISECONDS.sleep(100); // Simular procesamiento
+        TimeUnit.MILLISECONDS.sleep(100);
 
         Map<String, Object> response = new HashMap<>();
         response.put("message", "Respuesta media");
@@ -30,10 +29,10 @@ public class PerformanceTestController {
         return response;
     }
 
-    // Endpoint pesado - procesamiento intensivo
+
     @GetMapping("/heavy")
     public Map<String, Object> heavyEndpoint() throws InterruptedException {
-        TimeUnit.MILLISECONDS.sleep(500); // Simular procesamiento pesado
+        TimeUnit.MILLISECONDS.sleep(500);
 
         Map<String, Object> response = new HashMap<>();
         response.put("message", "Respuesta pesada");
@@ -43,7 +42,6 @@ public class PerformanceTestController {
         return response;
     }
 
-    // Endpoint con parámetros - simular consulta con filtros
     @GetMapping("/query")
     public Map<String, Object> queryEndpoint(
             @RequestParam(defaultValue = "10") int limit,
@@ -57,7 +55,7 @@ public class PerformanceTestController {
         return response;
     }
 
-    // POST endpoint - simular creación de datos
+
     @PostMapping("/create")
     public Map<String, Object> createEndpoint(@RequestBody Map<String, Object> data) {
         Map<String, Object> response = new HashMap<>();
@@ -68,7 +66,6 @@ public class PerformanceTestController {
         return response;
     }
 
-    // Helpers
     private List<Map<String, Object>> generateData(int count) {
         List<Map<String, Object>> data = new ArrayList<>();
         for (int i = 0; i < count; i++) {
